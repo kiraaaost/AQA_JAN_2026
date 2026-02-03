@@ -19,7 +19,7 @@ public class HomeWorkString {
                 "zoe@gmailcom", //-
                 "steve@outlook.com", //+
                 "abcd@a.a", //+
-                "abcd.a@fakemail" //-
+                "abcd.a@fakemail" //-;
         };
 
         for (int i = 0; i < emails.length; i++) {
