@@ -21,14 +21,20 @@ System.out.println("Android unlocked with fingerprint");
 }
 @Override
     public boolean equals(Object o){
-if (this == o) return true;
-if (!(o instanceof Android)) return false;
-Android android = (Android) o;
-return Objects.equals(model, android.model) &&
-       Objects.equals(color, android.color);
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    Android android = (Android) o;
+    if (model == null || color == null) {
+        throw new MyPhoneException("Model or color is null");
+    }
+        return Objects.equals(model, android.model)  &&
+                Objects.equals(color, android.model);
 }
 @Override
 public int hashCode() {
-return Objects.hash(model, color);
+if (model == null || color == null) {
+    throw new MyPhoneException("Model or color is null");
+}
+    return Objects.hash() + color.hashCode();
 }
 }

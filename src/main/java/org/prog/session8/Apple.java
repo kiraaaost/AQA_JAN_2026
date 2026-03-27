@@ -18,25 +18,26 @@ public Apple(String model, String color) {
 }
 @Override
     public void unlockScreen() {
-System.out.println("Apple unocked with Face ID");
+System.out.println("Apple unlocked with Face ID");
 }
 
 @Override
     public boolean equals(Object o) {
 if (this == o) return true;
-if (!(o instanceof Apple)) return false;
+if (o == null || getClass() != o.getClass()) return false;
+
 Apple apple = (Apple) o;
+if (model == null || color == null ) {
+    throw new MyPhoneException("Model or color is null");
+}
 return Objects.equals(model, apple.model) &&
-       Objects.equals(color, apple.color);
+        Objects.equals(color, apple.color);
 }
 @Override
     public int hashCode() {
+if (model == null || color == null) {
+    throw new MyPhoneException("Model is color null");
+}
 return Objects.hash(model, color);
-
-
-
-
-
-
 }
 }
