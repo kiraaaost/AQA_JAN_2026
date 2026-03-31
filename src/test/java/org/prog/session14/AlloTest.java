@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Test;
+import java.util.List;
 
 public class AlloTest {
     private WebDriver driver;
@@ -18,11 +19,20 @@ public class AlloTest {
         driver.quit();
     }
     @Test
-            public void searchIphone(){
+            public void searchIphone() throws InterruptedException {
         driver.get("https://allo.ua");
         WebElement element = driver.findElement(By.name("search"));
         element.sendKeys("Iphone 17 pro max");
         element.sendKeys(Keys.ENTER);
-        System.out.println("done!");
+        Thread.sleep(3000);
+        List<WebElement> prices = driver.findElements(By.cssSelector("[class*='price']"));
+        int count = Math.min(prices.size(), 3);
+        for (int i = 0; i < count; i++) {
+            String price = prices.get(i).getText();
+            System.out.println("Price " + i + ": " + price);
+            assert price != null;
+            assert prices.size() >= 3;
+
+        }
     }
 }
