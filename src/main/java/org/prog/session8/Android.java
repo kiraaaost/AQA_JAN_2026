@@ -2,7 +2,7 @@ package org.prog.session8;
 
 import java.util.Objects;
 
-public class Android implements Iphone {
+public class Android implements IPhone {
 
 private String model;
 private String color;
@@ -13,11 +13,11 @@ public Android(String model, String color) {
 }
 @Override
     public void call(String someone) {
-System.out.println("Android calling" + someone);
+System.out.println("Android" + model + " is calling" + someone);
 }
 @Override
     public void unlockScreen() {
-System.out.println("Android unlocked with fingerprint");
+System.out.println("Android" + model + " unlocked with fingerprint");
 }
 @Override
     public boolean equals(Object o){
