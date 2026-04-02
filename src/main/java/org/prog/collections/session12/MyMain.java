@@ -1,13 +1,10 @@
 package org.prog.collections.session12;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class MyMain {
 public static void main(String[] args) {
-    Map<Ownner, List<Phone>> phoneOwners = new HashMap<>();
+    Map<Ownner, Set<Phone>>phoneOwners = new HashMap<>();
 
     Ownner david = new Ownner("David");
     Ownner anna = new Ownner("Anna");
@@ -21,11 +18,11 @@ public static void main(String[] args) {
     phones.add(new Apple("Iphone 15", "Silver"));
     phones.add(new Apple("Iphone 16", "Yellow"));
 
-phoneOwners.putIfAbsent(david, new ArrayList<>());
+phoneOwners.putIfAbsent(david, new HashSet<>());
 phoneOwners.get(david).add(phones.get(0));
 phoneOwners.get(david).add(phones.get(2));
 
-    phoneOwners.putIfAbsent(anna, new ArrayList<>());
+    phoneOwners.putIfAbsent(anna, new HashSet<>());
     phoneOwners.get(anna).add(phones.get(1));
     phoneOwners.get(anna).add(phones.get(2));
     phoneOwners.get(anna).add(phones.get(3));
