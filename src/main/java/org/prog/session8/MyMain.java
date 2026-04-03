@@ -1,16 +1,22 @@
 package org.prog.session8;
 
 public class MyMain {
-public static void main (String[] args) {
 
+      public static void unlock(IPhone phone){
+              phone.unlockScreen();
+}
+       public static void makeCall(IPhone phone, String name) {
+          phone.call(name);
+       }
+       public static void main(String[] args) {
 
-        Apple apple = new Apple(" 13 Pro", "White");
-        Android android = new Android(" Redmi Note 12", "Blue");
+          Android android = new Android(" Redmi Note 12", "Black");
+          Apple apple = new Apple(" 13 Pro", "Silver");
 
-        android.unlockScreen();
-        android.call(" Mom");
+          unlock(android);
+          makeCall(android, " Mom");
 
-        apple.unlockScreen();
-        apple.call(" Sister");
-    }
+          unlock(apple);
+          makeCall(apple, " Sister");
+      }
 }
