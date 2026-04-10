@@ -6,10 +6,12 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 import java.awt.*;
+import java.time.Duration;
 import java.util.List;
 
 public class AlloTest {
@@ -30,7 +32,7 @@ WebDriver driver;
     WebElement element = driver.findElement(By.name("search"));
     element.sendKeys("Iphone 17 pro max");
     element.sendKeys(Keys.ENTER);
-Thread.sleep(3000);
+    WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
        java.util.List<WebElement> prices= driver.findElements(By.cssSelector("[class*='price']"));
     int count = Math.min(prices.size(), 3);
