@@ -6,13 +6,12 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
 import java.awt.*;
 import java.time.Duration;
-import java.util.List;
 
 public class AlloTest {
 WebDriver driver;
@@ -27,14 +26,19 @@ WebDriver driver;
     driver.quit();
 }
 @Test
-    public void searchIphone() throws InterruptedException{
+    public void searchIphone() {
     driver.get("https://allo.ua");
+    WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(6));
     WebElement element = driver.findElement(By.name("search"));
     element.sendKeys("Iphone 17 pro max");
     element.sendKeys(Keys.ENTER);
-    WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-       java.util.List<WebElement> prices= driver.findElements(By.cssSelector("[class*='price']"));
+   webDriverWait.until(ExpectedConditions.stalenessOf(element));
+    java.util.List<WebElement> prices= webDriverWait.until(
+                ExpectedConditions.presenceOfAllElementsLocatedBy(
+                       By.cssSelector("[class*='price']")
+               )
+    );
     int count = Math.min(prices.size(), 3);
     for (int i = 0; i < count; i++){
         String model = "Iphone" + i;
